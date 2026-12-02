@@ -1,0 +1,27 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for reporting! **Never paste a tunnel token or API token here.**"
+  - type: textarea
+    id: what
+    attributes: { label: What happened?, description: What did you expect instead? }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to reproduce, placeholder: "1. Add tunnel\n2. Turn screen off\n3. ..." }
+  - type: input
+    id: device
+    attributes: { label: Phone model and Android version, placeholder: Samsung S22 Ultra, Android 14 }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: App version and engine version, placeholder: 1.0.0 / cloudflared 2026.11.2 }
+  - type: dropdown
+    id: protocol
+    attributes: { label: Protocol, options: [auto, quic, http2] }
+  - type: textarea
+    id: logs
+    attributes: { label: Logs, description: Logs → Share. Remove private hostnames., render: text }

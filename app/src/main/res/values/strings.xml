@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Cloudflare Tunnel</string>
+    <string name="app_short">Cloudflare Tunnel</string>
+    <string name="widget_name">Tunnel status</string>
+    <string name="widget_desc">Tunnel status with a one-tap connect / disconnect button</string>
+    <string name="widget_stopped">Disconnected</string>
+    <string name="widget_toggle">Connect or disconnect</string>
+</resources>

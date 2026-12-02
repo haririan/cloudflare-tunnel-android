@@ -1,0 +1,8 @@
+-keepattributes *Annotation*, InnerClasses, Signature
+-keep,includedescriptorclasses class io.github.haririan.cftunnel.**$$serializer { *; }
+-keepclassmembers class io.github.haririan.cftunnel.** { *** Companion; }
+-keepclasseswithmembers class io.github.haririan.cftunnel.** { kotlinx.serialization.KSerializer serializer(...); }
+-dontwarn okhttp3.internal.platform.**
+-dontwarn org.conscrypt.**
+-dontwarn org.bouncycastle.**
+-dontwarn org.openjsse.**

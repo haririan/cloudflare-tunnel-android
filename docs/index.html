@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloudflare Tunnel for Android · run cloudflared without Termux or root</title>
+<meta name="description" content="Free open-source Android app that runs Cloudflare Tunnel (cloudflared) with your token. No root, no Termux. Auto-start on boot, multiple tunnels, live logs, widget, Cloudflare API management. Download the APK.">
+<meta name="keywords" content="cloudflare tunnel android, cloudflared android, cloudflared apk, zero trust tunnel android, cloudflare tunnel app, termux alternative, argo tunnel android">
+<meta property="og:title" content="Cloudflare Tunnel for Android">
+<meta property="og:description" content="Run Cloudflare Zero Trust tunnels on Android. Paste your token, tap connect. No root, no Termux.">
+<meta property="og:image" content="https://haririan.github.io/cloudflare-tunnel-android/assets/logo.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/logo.png">
+<link rel="canonical" href="https://haririan.github.io/cloudflare-tunnel-android/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cloudflare Tunnel for Android","operatingSystem":"Android 5.0+","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/haririan/cloudflare-tunnel-android/releases/latest/download/CloudflareTunnel.apk","softwareVersion":"1.0.0","license":"https://opensource.org/licenses/MIT"}
+</script>
+<style>
+:root{--bg:#0b0f17;--card:#131a27;--hi:#1a2333;--line:rgba(255,255,255,.08);--txt:#eff2f8;--dim:#b4bed2;--faint:#6e7a92;--o:#f6821f;--a:#fbad41;--m:#2bd9a4;--s:#5aa9ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--a)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+header{position:relative;overflow:hidden;padding:72px 0 40px}
+header:before{content:"";position:absolute;inset:-40% -20% auto;height:640px;background:radial-gradient(closest-side,rgba(246,130,31,.28),transparent),radial-gradient(closest-side at 80% 40%,rgba(43,217,164,.12),transparent);filter:blur(10px);z-index:-1}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.brand{display:flex;gap:14px;align-items:center;margin-bottom:22px}
+.brand img{width:56px;height:56px;border-radius:16px}
+.brand b{font-size:18px}
+h1{font-size:clamp(36px,5.2vw,60px);line-height:1.05;margin:0 0 18px;letter-spacing:-1.5px}
+h1 span{background:linear-gradient(90deg,var(--a),var(--o) 60%,#e5531a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--dim);font-size:19px;max-width:560px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0 14px;align-items:center}
+.btn{display:inline-flex;gap:10px;align-items:center;padding:16px 26px;border-radius:16px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn.p{background:linear-gradient(135deg,var(--a),var(--o));color:#fff;box-shadow:0 10px 40px rgba(246,130,31,.35)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 16px 50px rgba(246,130,31,.5)}
+.btn.g{border:1px solid var(--line);color:var(--txt);background:var(--card)}
+.meta{color:var(--faint);font-size:14px}
+.qr{display:flex;gap:14px;align-items:center;margin-top:18px;color:var(--faint);font-size:14px}
+.qr img{width:96px;border-radius:12px;background:#fff;padding:4px}
+.phones{position:relative;height:560px}
+.phones img{position:absolute;width:250px;border-radius:30px;border:6px solid #1c2433;box-shadow:0 30px 80px rgba(0,0,0,.55);animation:float 6s ease-in-out infinite}
+.phones img:nth-child(1){left:0;top:40px;transform:rotate(-6deg)}
+.phones img:nth-child(2){right:0;top:0;animation-delay:-3s}
+@keyframes float{50%{translate:0 -12px}}
+section{padding:56px 0}
+h2{font-size:32px;letter-spacing:-.6px;margin:0 0 8px}
+.sub{color:var(--dim);margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;transition:transform .25s,border-color .25s}
+.f:hover{transform:translateY(-4px);border-color:rgba(246,130,31,.4)}
+.f i{font-style:normal;font-size:26px}
+.f h3{margin:10px 0 6px;font-size:17px}.f p{margin:0;color:var(--dim);font-size:14.5px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:22px;width:32px;height:32px;border-radius:10px;background:var(--o);display:grid;place-items:center;font-weight:800}
+.step h3{margin:6px 0}.step p{color:var(--dim);margin:0;font-size:14.5px}
+code{background:var(--hi);padding:2px 6px;border-radius:6px;font-size:13px}
+.shots{display:flex;gap:16px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
+.shots img{width:230px;border-radius:24px;border:1px solid var(--line);scroll-snap-align:start}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden}
+td,th{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left;font-size:14.5px}th{color:var(--faint);font-weight:600}
+footer{padding:40px 0 60px;color:var(--faint);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.phones{height:440px}.phones img{width:200px}.grid,.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap hero">
+  <div>
+   <div class="brand"><img src="assets/logo.png" alt=""><b>Cloudflare Tunnel for Android</b></div>
+   <h1>Run <span>Cloudflare Tunnel</span> on your Android phone.</h1>
+   <p class="lead">The official <code>cloudflared</code> engine in a real app. Paste your tunnel token, tap connect. No root, no Termux, auto-start on boot.</p>
+   <div class="cta">
+    <a class="btn p" href="https://github.com/haririan/cloudflare-tunnel-android/releases/latest/download/CloudflareTunnel.apk">⬇ Download APK</a>
+    <a class="btn g" href="https://github.com/haririan/cloudflare-tunnel-android">★ GitHub</a>
+   </div>
+   <div class="meta">Free & open source · Android 5.0+ · ARM & x86_64 · MIT</div>
+   <div class="qr"><img src="assets/qr-download.png" alt="QR code to download the APK"><span>Scan to download<br>straight to your phone</span></div>
+  </div>
+  <div class="phones">
+   <img src="screenshots/3-logs.png" alt="Live cloudflared logs on Android">
+   <img src="screenshots/1-home.png" alt="Cloudflare Tunnel connected on Android">
+  </div>
+ </div>
+</header>
+
+<section><div class="wrap">
+ <h2>Everything a tunnel needs</h2>
+ <p class="sub">Built to stay connected 24/7 on real phones.</p>
+ <div class="grid">
+  <div class="f"><i>🔑</i><h3>Paste any command</h3><p>Windows, Linux, Docker or the bare token. Extracted and validated instantly.</p></div>
+  <div class="f"><i>🧩</i><h3>Multiple tunnels</h3><p>Run several profiles at once, each with its own protocol and options.</p></div>
+  <div class="f"><i>🚀</i><h3>Starts on boot</h3><p>Direct-boot aware: back online before you even unlock the phone.</p></div>
+  <div class="f"><i>🛡️</i><h3>Rock-solid</h3><p>Foreground service, wake lock, watchdog, health checks and smart reconnects.</p></div>
+  <div class="f"><i>📊</i><h3>Live logs</h3><p>Colour-coded output, filters, search, export and reconnect reports.</p></div>
+  <div class="f"><i>🏠</i><h3>Widget</h3><p>Status and a one-tap connect button on your home screen.</p></div>
+  <div class="f"><i>☁️</i><h3>Cloudflare API</h3><p>Tunnels, public hostnames with auto DNS, private routes, Access, connectors.</p></div>
+  <div class="f"><i>🔄</i><h3>Engine updates</h3><p>Pull the newest official cloudflared release in-app, with rollback.</p></div>
+  <div class="f"><i>🔒</i><h3>Private</h3><p>Tokens encrypted with the Android Keystore. No ads, no tracking.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Up in three steps</h2>
+ <p class="sub">About a minute from download to a green status.</p>
+ <div class="steps">
+  <div class="step"><h3>Install the APK</h3><p>Download <b>CloudflareTunnel.apk</b> and open it. Allow “Install unknown apps” if asked.</p></div>
+  <div class="step"><h3>Copy your token</h3><p>Zero Trust → Networks → Tunnels → your tunnel → copy the install command.</p></div>
+  <div class="step"><h3>Paste & connect</h3><p>Add tunnel → Paste → Save & connect. Add public hostnames and you're live.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Screenshots</h2>
+ <p class="sub">Dark by default, light when you want it.</p>
+ <div class="shots">
+  <img src="screenshots/1-home.png" alt="Home screen with tunnels"><img src="screenshots/2-add-token.png" alt="Paste a tunnel token">
+  <img src="screenshots/3-logs.png" alt="Logs"><img src="screenshots/4-cloudflare-api.png" alt="Cloudflare API section">
+  <img src="screenshots/5-public-hostnames.png" alt="Public hostnames"><img src="screenshots/6-settings.png" alt="Settings">
+  <img src="screenshots/7-home-light.png" alt="Light theme"><img src="screenshots/8-widget.png" alt="Home-screen widget">
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Optional: API token permissions</h2>
+ <p class="sub">Manage your whole tunnel setup from the phone. <a href="https://github.com/haririan/cloudflare-tunnel-android/blob/main/docs/api-token.md">Full guide →</a></p>
+ <table>
+  <tr><th>Scope</th><th>Permission</th><th>Unlocks</th></tr>
+  <tr><td>Account</td><td>Cloudflare Tunnel · Edit</td><td>Tunnels, connectors, private routes, virtual networks</td></tr>
+  <tr><td>Zone</td><td>DNS · Edit</td><td>Automatic CNAME for public hostnames</td></tr>
+  <tr><td>Zone</td><td>Zone · Read</td><td>Matching hostnames to zones</td></tr>
+  <tr><td>Account</td><td>Access: Apps and Policies · Edit</td><td>Protect hostnames with Cloudflare Access (optional)</td></tr>
+ </table>
+</div></section>
+
+<footer><div class="wrap">
+ Cloudflare Tunnel for Android · MIT · bundles <a href="https://github.com/cloudflare/cloudflared">cloudflared</a> (Apache-2.0) ·
+ Not affiliated with Cloudflare, Inc. · <a href="https://github.com/haririan/cloudflare-tunnel-android/blob/main/docs/guide.md">User guide</a>
+</div></footer>
+</body>
+</html>

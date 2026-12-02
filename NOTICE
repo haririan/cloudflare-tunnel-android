@@ -1,0 +1,14 @@
+Cloudflare Tunnel for Android
+Copyright (c) 2026 haririan. Licensed under the MIT License (see LICENSE).
+
+This product bundles cloudflared (https://github.com/cloudflare/cloudflared),
+Copyright (c) Cloudflare, Inc., licensed under the Apache License, Version 2.0:
+https://www.apache.org/licenses/LICENSE-2.0
+
+Modification applied to the bundled cloudflared binaries: the string
+"/etc/resolv.conf" is replaced in place with "//proc/self/fd/0" so the Go DNS
+resolver reads its configuration from standard input on Android. The build
+script is scripts/build-cloudflared.sh.
+
+Cloudflare is a trademark of Cloudflare, Inc. This project is not affiliated
+with or endorsed by Cloudflare, Inc.
